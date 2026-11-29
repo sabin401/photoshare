@@ -1,0 +1,486 @@
+
+//    PhotoShare - Main SASS Stylesheet
+
+/* SASS Variables */
+
+$primary: #1e293b;
+$background: #f1f5f9;
+$white: #ffffff;
+$blue: #2563eb;
+$blue-hover: #1d4ed8;
+$red: #dc2626;
+$red-hover: #b91c1c;
+$text-muted: #475569;
+$border-color: #cbd5e1;
+$success-bg: #dcfce7;
+$success-text: #166534;
+$error-bg: #fee2e2;
+$error-text: #991b1b;
+$font-family: Arial, sans-serif;
+$mobile-width: 600px;
+$radius: 5px;
+
+
+/* SASS Mixins */
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+}
+
+@mixin button-style($background, $padding: 12px 20px) {
+    background-color: $background;
+    color: $white;
+    padding: $padding;
+    border-radius: $radius;
+}
+
+@mixin avatar($size) {
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@mixin message($background, $color) {
+    background-color: $background;
+    color: $color;
+    padding: 12px;
+    border-radius: $radius;
+    margin-bottom: 15px;
+}
+
+
+/* General Styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-family;
+    background-color: $background;
+    color: $primary;
+}
+
+
+/* Navigation */
+
+nav {
+    background-color: $primary;
+    padding: 18px 5%;
+
+    @include flex-center;
+
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    div {
+        @include flex-center;
+        gap: 20px;
+    }
+
+    a {
+        color: $white;
+        text-decoration: none;
+    }
+}
+
+
+/* Main Content */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 80vh;
+    margin: 30px auto;
+}
+
+
+/* Cards */
+
+.card {
+    background-color: $white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+
+/* Form Elements */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+}
+
+
+/* General Buttons */
+
+button,
+.btn {
+    display: inline-block;
+
+    @include button-style($primary);
+
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.card {
+    button {
+        width: 100%;
+        margin-top: 20px;
+    }
+}
+
+
+/* Initial Error Message */
+
+.error {
+    background-color: $error-bg;
+    color: $red-hover;
+    padding: 10px;
+    border-radius: $radius;
+}
+
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: $primary;
+    color: $white;
+}
+
+
+/* Success Message */
+
+.success {
+    @include message($success-bg, $success-text);
+}
+
+
+/* Profile Avatars */
+
+.profile-avatar {
+    @include avatar(100px);
+    margin-top: 15px;
+}
+
+.nav-avatar {
+    @include avatar(40px);
+}
+
+input {
+    &[type="file"] {
+        background-color: #f8fafc;
+        cursor: pointer;
+    }
+}
+
+
+/* Image Publishing */
+
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: $radius;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.image-preview {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 8px;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+
+/* Dashboard */
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.dashboard-header {
+    @include flex-center;
+
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+
+/* Primary Action Buttons */
+
+.btn {
+    display: inline-block;
+
+    @include button-style($blue);
+
+    border-radius: 6px;
+    text-decoration: none;
+
+    &:hover {
+        background-color: $blue-hover;
+    }
+}
+
+
+/* Image Gallery */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.image-card {
+    background-color: $white;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.image-details {
+    padding: 15px;
+    overflow-wrap: anywhere;
+
+    h3 {
+        margin-bottom: 10px;
+    }
+
+    small {
+        color: #666666;
+    }
+}
+
+
+/* Image Filters */
+
+.filter {
+    &-none {
+        filter: none;
+    }
+
+    &-grayscale {
+        filter: grayscale(100%);
+    }
+
+    &-sepia {
+        filter: sepia(100%);
+    }
+
+    &-brightness {
+        filter: brightness(130%);
+    }
+
+    &-contrast {
+        filter: contrast(150%);
+    }
+}
+
+
+/* Responsive Dashboard and Navigation */
+
+@media (max-width: $mobile-width) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        div {
+            flex-wrap: wrap;
+        }
+    }
+}
+
+
+/* Image Management Buttons */
+
+.image-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-btn {
+    display: inline-block;
+
+    @include button-style($blue, 10px 20px);
+
+    text-decoration: none;
+    text-align: center;
+    flex: 1;
+
+    &:hover {
+        background-color: $blue-hover;
+    }
+}
+
+.delete-btn {
+    @include button-style($red, 10px 20px);
+
+    border: none;
+    cursor: pointer;
+    flex: 1;
+
+    &:hover {
+        background-color: $red-hover;
+    }
+}
+
+button {
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+
+/* Response Messages */
+
+#response-message {
+    &:empty {
+        display: none;
+    }
+}
+
+.success {
+    @include message($success-bg, $success-text);
+}
+
+.error {
+    @include message($error-bg, $error-text);
+}
+
+
+/* Alpine.js */
+
+[x-cloak] {
+    display: none !important;
+}
+
+
+/* Homepage */
+
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #eaf0f8;
+    border-radius: 10px;
+    margin-bottom: 25px;
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: $text-muted;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        margin: 5px;
+    }
+}
+
+
+/* Community Gallery */
+
+.image-author {
+    font-size: 14px;
+    color: $text-muted;
+    margin-top: 15px;
+
+    strong {
+        color: $blue;
+    }
+}
+
+.image-details {
+    h3 {
+        overflow-wrap: anywhere;
+    }
+
+    p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+}
+
+.image-grid {
+    margin-top: 20px;
+}
+
+button {
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+
+/* Responsive Homepage */
+
+@media (max-width: $mobile-width) {
+
+    .hero {
+        padding: 35px 15px;
+
+        h1 {
+            font-size: 26px;
+        }
+    }
+
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
